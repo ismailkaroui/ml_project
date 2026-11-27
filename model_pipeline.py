@@ -2,13 +2,13 @@
 model_pipeline.py
 Fonctions modulaires du pipeline ML : prédiction du churn bancaire.
 """
+
 import os
 
 import joblib
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import (accuracy_score, classification_report,
-                             confusion_matrix)
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 
@@ -55,8 +55,7 @@ def train_model(x_train, y_train, n_estimators=100, random_state=42):
     Returns:
         RandomForestClassifier: modèle entraîné.
     """
-    model = RandomForestClassifier(n_estimators=n_estimators,
-                                   random_state=random_state)
+    model = RandomForestClassifier(n_estimators=n_estimators, random_state=random_state)
     model.fit(x_train, y_train)
     return model
 
@@ -92,3 +91,8 @@ def load_model(path="classifier.joblib"):
     model = joblib.load(path)
     print(f"Modèle chargé : {path}")
     return model
+
+
+def predict_model(model, x):
+    """Prédit la classe (0 = reste, 1 = quitte la banque) pour les lignes de x."""
+    return model.predict(x)
